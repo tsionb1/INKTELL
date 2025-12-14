@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MainActivity">
+
+    <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="255dp"
+            android:layout_height="50dp"
+            android:text=" Inktel: Digit Classifier"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="60dp"/>
+    <RadioGroup
+            android:id="@+id/rg_stroke"
+            android:layout_width="309dp"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/tv_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="44dp" app:layout_constraintHorizontal_bias="0.594">
+
+        <RadioButton
+                android:id="@+id/radio_thin"
+                android:layout_width="99dp"
+                android:layout_height="wrap_content"
+                android:text="Thin"
+                android:checked="true"/>
+
+        <RadioButton
+                android:id="@+id/radio_medium"
+                android:layout_width="91dp"
+                android:layout_height="wrap_content"
+                android:text="Mid"/>
+        <RadioButton
+                android:id="@+id/radio_thick"
+                android:layout_width="104dp"
+                android:layout_height="wrap_content"
+                android:text="Thick"/>
+    </RadioGroup>
+    <com.nex3z.fingerpaintview.FingerPaintView
+            android:id="@+id/fpv_paint"
+            android:layout_width="374dp"
+            android:layout_height="312dp"
+            android:background="#FFFFFF"
+            android:layerType="software"
+            app:layout_constraintTop_toBottomOf="@id/rg_stroke"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="64dp"/>
+    <LinearLayout
+            android:id="@+id/ll_buttons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/fpv_paint"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp">
+
+        <Button
+                android:id="@+id/btn_clear"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="Clear"
+                android:layout_marginEnd="16dp" android:baselineAligned="false"/>
+
+        <Button
+                android:id="@+id/btn_detect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detect"/>
+    </LinearLayout>
+
+    <TextView
+            android:id="@+id/tv_prediction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Prediction: --"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/ll_buttons"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="24dp"/>
+
+    <TextView
+            android:id="@+id/tv_probability"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Probability: --"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/tv_prediction"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+    <TextView
+            android:id="@+id/tv_timecost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TimeCost: -- ms"
+            android:textSize="14sp"
+            android:textColor="#888888"
+            app:layout_constraintTop_toBottomOf="@id/tv_probability"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+    <Button
+            android:id="@+id/btn_bad_prediction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Report Incorrect"
+            android:backgroundTint="#FF5555"
+            android:visibility="invisible"
+            app:layout_constraintTop_toBottomOf="@id/tv_timecost"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="20dp"/>
+    <androidx.constraintlayout.widget.Guideline android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                                android:id="@+id/guideline" app:layout_constraintGuide_begin="19dp"
+                                                android:orientation="vertical"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
